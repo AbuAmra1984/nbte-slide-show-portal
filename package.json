@@ -1,0 +1,28 @@
+{
+  "name": "nbte-slideshow-portal",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NBTE Slide Show Portal – Netlify + Supabase smart-screen publishing system",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "netlify dev",
+    "dev:vite": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:db": "bash supabase/tests/run-rls-tests.sh",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "test:all": "npm run test && npm run test:db && npm run build && npm run test:e2e",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "migrate:media": "node scripts/migrate-public-media.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.99.3",
+    "pdfjs-dist": "5.7.284",
+    "sortablejs": "1.15.6"
+  },
+  "devDependencies": {
+    "vite": "6.4.5"
+  }
+}

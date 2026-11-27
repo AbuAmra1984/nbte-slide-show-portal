@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Staff Sign-in · NBTE</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05311F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/login.css">
+</head>
+<body class="auth">
+  <aside class="auth-art" aria-hidden="true">
+    <div class="art-rings"><i></i><i></i><i></i></div>
+    <div class="art-inner">
+      <a class="art-brand" href="/"><img src="/img/nbte-mark.svg" alt="" width="46" height="46"><span>NBTE<small>Slide Show Portal</small></span></a>
+      <blockquote>
+        <p>“Promoting quality technical and vocational education for national development.”</p>
+        <footer>National Board for Technical Education</footer>
+      </blockquote>
+      <div class="art-foot"><span id="art-clock">--:--</span> · West Africa Time</div>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <a class="auth-mobile-brand" href="/"><img src="/img/nbte-mark.svg" alt="" width="40" height="40"><strong>NBTE</strong></a>
+      <div id="notice" class="notice" role="alert" hidden></div>
+
+      <!-- Sign in -->
+      <form id="form-signin" class="auth-form" data-view="signin" novalidate>
+        <header><h1>Welcome back</h1><p>Sign in with your NBTE staff account.</p></header>
+        <label class="field"><span>Email address</span><input class="input" type="email" name="email" autocomplete="username" required></label>
+        <label class="field"><span class="row"><span>Password</span><button type="button" class="link" data-go="forgot">Forgot password?</button></span>
+          <span class="pw-wrap"><input class="input" type="password" name="password" autocomplete="current-password" required><button type="button" class="pw-toggle" aria-label="Show password">Show</button></span>
+        </label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" data-busy="Signing in…">Sign in</button>
+        <p class="fine">New staff accounts are created by the Super Administrator. Check your email for an invitation link.</p>
+      </form>
+
+      <!-- Forgot -->
+      <form id="form-forgot" class="auth-form" data-view="forgot" novalidate hidden>
+        <header><h1>Reset your password</h1><p>We'll email you a secure link to choose a new password.</p></header>
+        <label class="field"><span>Email address</span><input class="input" type="email" name="email" autocomplete="username" required></label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" data-busy="Sending…">Email me a reset link</button>
+        <button type="button" class="btn btn-ghost btn-block" data-go="signin">← Back to sign in</button>
+      </form>
+
+      <!-- Set password (invitation or recovery) -->
+      <form id="form-password" class="auth-form" data-view="password" novalidate hidden>
+        <header><h1 id="pw-title">Create your password</h1><p id="pw-sub">Choose a password only you know. You'll use it to sign in to the portal.</p></header>
+        <label class="field"><span>New password</span>
+          <span class="pw-wrap"><input class="input" type="password" name="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw-toggle" aria-label="Show password">Show</button></span>
+        </label>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <small class="meter-text" id="meter-text">At least 10 characters, mixing letters, numbers or symbols.</small>
+        <label class="field"><span>Confirm password</span><input class="input" type="password" name="confirm" autocomplete="new-password" required></label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" data-busy="Saving…">Save password &amp; continue</button>
+      </form>
+
+      <!-- Link problem -->
+      <div class="auth-form" data-view="expired" hidden>
+        <header><h1>This link can't be used</h1><p>Invitation and reset links expire after a short time and work only once. Ask the Super Administrator to resend your invitation, or request a new reset link.</p></header>
+        <button type="button" class="btn btn-primary btn-block btn-lg" data-go="forgot">Request a new link</button>
+        <button type="button" class="btn btn-ghost btn-block" data-go="signin">Back to sign in</button>
+      </div>
+
+      <div class="auth-form" data-view="loading"><div class="auth-loading"><span class="spinner"></span> Checking your session…</div></div>
+    </div>
+    <p class="auth-help"><a href="/screen">View public slideshow</a> · <a href="/">Home</a></p>
+  </main>
+  <script type="module" src="/assets/js/pages/login.js"></script>
+</body>
+</html>

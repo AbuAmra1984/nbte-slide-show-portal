@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NBTE Smart Screen</title>
+  <meta name="description" content="National Board for Technical Education — public activity slideshow.">
+  <meta name="theme-color" content="#05311F">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/screen.css">
+</head>
+<body class="screen-body">
+  <div class="screen" id="screen" data-orientation="landscape">
+    <header class="screen-top">
+      <div class="brand">
+        <img src="/img/nbte-mark.svg" alt="" width="44" height="44">
+        <div class="brand-text">
+          <strong>NBTE</strong>
+          <span>National Board for Technical Education</span>
+        </div>
+      </div>
+      <div class="status-pill" id="connection" hidden>
+        <span class="dot"></span><span id="connection-text">Reconnecting…</span>
+      </div>
+      <div class="clock" aria-live="off">
+        <div class="clock-time"><span id="clock-time">--:--</span><span class="clock-sec" id="clock-sec">00</span></div>
+        <div class="clock-date"><span id="clock-weekday">—</span><span class="sep">·</span><span id="clock-date">—</span><span class="tz">WAT</span></div>
+      </div>
+    </header>
+
+    <main class="screen-main">
+      <section class="stage" id="stage" aria-label="Slide">
+        <div class="stage-layer is-active" data-layer="a"></div>
+        <div class="stage-layer" data-layer="b"></div>
+        <div class="stage-loading" id="stage-loading"><span class="spinner"></span></div>
+      </section>
+
+      <aside class="caption" id="caption" aria-live="polite">
+        <div class="caption-inner" id="caption-inner"></div>
+        <div class="caption-foot">
+          <div class="caption-count" id="caption-count"></div>
+          <div class="item-progress"><span id="item-progress-bar"></span></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="screen-bottom">
+      <div class="playlist-dots" id="dots" aria-hidden="true"></div>
+      <div class="controls" id="controls" role="toolbar" aria-label="Slideshow controls">
+        <button class="ctl" data-action="prev" aria-label="Previous (Left arrow)"></button>
+        <button class="ctl ctl-main" data-action="toggle" aria-label="Pause (Space)"></button>
+        <button class="ctl" data-action="next" aria-label="Next (Right arrow)"></button>
+        <span class="ctl-sep"></span>
+        <button class="ctl" data-action="restart" aria-label="Restart from the beginning (R)"></button>
+        <button class="ctl" data-action="mute" aria-label="Unmute (M)"></button>
+        <button class="ctl" data-action="fullscreen" aria-label="Full screen (F)"></button>
+      </div>
+      <div class="footer-note" id="footer-note">Promoting Quality Technical Education</div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/screen.js"></script>
+</body>
+</html>

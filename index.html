@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NBTE Slide Show Portal</title>
+  <meta name="description" content="National Board for Technical Education — activity publishing portal and public smart-screen slideshow.">
+  <meta name="theme-color" content="#05311F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/landing.css">
+</head>
+<body class="landing">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="land-top">
+    <a class="land-brand" href="/">
+      <img src="/img/nbte-mark.svg" alt="" width="40" height="40">
+      <span><strong>NBTE</strong><small>Slide Show Portal</small></span>
+    </a>
+    <div class="land-clock"><span id="l-time">--:--</span><small id="l-date">Africa/Lagos</small></div>
+  </header>
+
+  <main class="land-main">
+    <section class="land-hero">
+      <span class="eyebrow"><i></i> National Board for Technical Education</span>
+      <h1>Every Board activity,<br><em>beautifully on screen.</em></h1>
+      <p class="lede">The official portal for publishing Board activities and Executive Secretary events to NBTE smart screens — securely managed, scheduled to the minute in West Africa Time.</p>
+      <div class="land-cta">
+        <a class="btn btn-gold btn-lg" href="/screen">Open the public slideshow <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light btn-lg" href="/login">Staff sign-in</a>
+      </div>
+    </section>
+
+    <section class="land-cards" aria-label="Portal features">
+      <article class="land-card">
+        <div class="lc-ico" data-icon="monitor"></div>
+        <h2>Smart-screen ready</h2>
+        <p>Full-screen playback with captions beside the media, never over faces or material.</p>
+      </article>
+      <article class="land-card">
+        <div class="lc-ico" data-icon="calendar"></div>
+        <h2>Scheduled publishing</h2>
+        <p>Activities go live and expire automatically on the Lagos clock.</p>
+      </article>
+      <article class="land-card">
+        <div class="lc-ico" data-icon="shield"></div>
+        <h2>Private by default</h2>
+        <p>Drafts and originals stay private. The screen receives short-lived links only.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="land-foot">
+    <span>© <span id="year"></span> National Board for Technical Education</span>
+    <span class="dot-sep">Promoting Quality Technical Education</span>
+  </footer>
+  <script type="module" src="/assets/js/pages/landing.js"></script>
+</body>
+</html>

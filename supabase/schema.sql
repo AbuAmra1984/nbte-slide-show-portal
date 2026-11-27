@@ -1,0 +1,6 @@
+-- The starter's single schema file has been replaced by idempotent, non-destructive migrations.
+-- Apply, in order:
+--   supabase/migrations/20261127000100_core_schema.sql
+--   supabase/migrations/20261127000200_security.sql
+--   supabase/migrations/20261127000300_private_media_storage.sql
+-- See docs/MIGRATION_AND_ROLLBACK.md.

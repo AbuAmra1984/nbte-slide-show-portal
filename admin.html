@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard · NBTE Slide Show Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05311F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin is-booting">
+  <div class="boot" id="boot"><img src="/img/nbte-mark.svg" alt="" width="56" height="56"><span class="spinner"></span></div>
+
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="#/dashboard"><img src="/img/nbte-mark.svg" alt="" width="38" height="38"><span><strong>NBTE</strong><small>Slide Show Portal</small></span></a>
+      <nav class="side-nav" aria-label="Main">
+        <span class="side-label">Content</span>
+        <a href="#/dashboard" data-nav="dashboard" data-icon="grid">Dashboard</a>
+        <a href="#/activities" data-nav="activities" data-icon="layers">Activities</a>
+        <a href="#/activities/new" data-nav="new" data-icon="plus">Add activity</a>
+        <span class="side-label" data-super>Administration</span>
+        <a href="#/users" data-nav="users" data-icon="users" data-super>Users</a>
+        <a href="#/slides" data-nav="slides" data-icon="image" data-super>Permanent slides</a>
+        <a href="#/audit" data-nav="audit" data-icon="history" data-super>Audit log</a>
+        <span class="side-label">Display</span>
+        <a href="/screen" target="_blank" rel="noopener" data-icon="monitor">Public slideshow <i class="ext" data-icon-inline="external"></i></a>
+      </nav>
+      <div class="side-user">
+        <div class="avatar" id="avatar">–</div>
+        <div class="who"><strong id="who-name">—</strong><small id="who-role">—</small></div>
+        <button class="btn btn-ghost btn-icon side-out" id="signout" aria-label="Sign out" data-icon="logout"></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-icon menu-btn" id="menu" aria-label="Open menu" data-icon="menu"></button>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-right">
+          <span class="top-clock" id="top-clock"></span>
+          <a class="btn btn-sm" href="/screen" target="_blank" rel="noopener" data-icon="monitor">Open screen</a>
+        </div>
+      </header>
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/admin.js"></script>
+</body>
+</html>
