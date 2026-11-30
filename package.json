@@ -18,7 +18,8 @@
     "test:all": "npm run test && npm run test:db && npm run build && npm run test:e2e",
     "check:secrets": "node scripts/check-secrets.mjs",
     "migrate:media": "node scripts/migrate-public-media.mjs",
-    "demo": "node demo/build-demo.mjs"
+    "demo": "node demo/build-demo.mjs",
+    "demo:site": "node demo/build-demo.mjs --site-only"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.99.3",

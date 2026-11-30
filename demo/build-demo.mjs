@@ -34,6 +34,11 @@ await build({
 });
 writeFileSync(join(ROOT, 'dist-demo/_redirects'), '/login  /login.html  200\n/admin  /admin.html  200\n/screen /screen.html 200\n');
 
+if (process.argv.includes('--site-only')) {
+  console.log('Demo site built: dist-demo/');
+  process.exit(0);
+}
+
 // 2) Single-file pages, then one preview shell with tabs
 const tmp = join(ROOT, '.demo-single');
 rmSync(tmp, { recursive: true, force: true });

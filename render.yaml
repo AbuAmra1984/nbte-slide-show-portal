@@ -1,0 +1,29 @@
+# Render Blueprint — DEMO PREVIEW ONLY (sample data, no database).
+# Render → New → Blueprint → pick this repository. The real portal deploys to Netlify (see README).
+services:
+  - type: web
+    name: nbte-portal-demo
+    runtime: static
+    buildCommand: npm ci && npm run demo:site
+    staticPublishPath: dist-demo
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      - type: rewrite
+        source: /login
+        destination: /login.html
+      - type: rewrite
+        source: /admin
+        destination: /admin.html
+      - type: rewrite
+        source: /screen
+        destination: /screen.html
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
