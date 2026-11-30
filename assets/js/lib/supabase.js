@@ -13,7 +13,14 @@ export async function getSupabase() {
     throw err;
   }
   client = createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' },
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: 'implicit',
+      // Only set by the offline demo preview; production uses the default (localStorage).
+      ...(globalThis.__nbteAuthStorage ? { storage: globalThis.__nbteAuthStorage } : {}),
+    },
   });
   return client;
 }

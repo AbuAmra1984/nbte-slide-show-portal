@@ -2,6 +2,7 @@
 // NOTE: hiding a menu item is only cosmetic — every privileged action is enforced by RLS and
 // by the Netlify Functions, which re-check the caller's role server-side.
 import { getSupabase } from '../lib/supabase.js';
+import { navigate } from '../lib/nav.js';
 import { loadConfig } from '../lib/config.js';
 import { icon } from '../lib/icons.js';
 import { $, $$, esc, toast } from '../lib/ui.js';
@@ -42,23 +43,23 @@ async function boot() {
   try {
     sb = await getSupabase();
   } catch {
-    location.replace('/login');
+    navigate('/login');
     return;
   }
   const { data: { session } } = await sb.auth.getSession();
   if (!session) {
-    location.replace(`/login?next=${encodeURIComponent('/admin' + location.hash)}`);
+    navigate(`/login?next=${encodeURIComponent('/admin' + location.hash)}`);
     return;
   }
   const { data: profile } = await sb.from('profiles').select('id, full_name, email, role, status').eq('id', session.user.id).maybeSingle();
   if (!profile || profile.status !== 'active') {
     await sb.auth.signOut();
-    location.replace('/login?reason=expired');
+    navigate('/login?reason=expired');
     return;
   }
 
   sb.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') location.replace('/login?reason=signed-out');
+    if (event === 'SIGNED_OUT') navigate('/login?reason=signed-out');
   });
 
   const cfg = await loadConfig();

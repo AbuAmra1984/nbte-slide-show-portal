@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "NBTE Slide Show Portal – Netlify + Supabase smart-screen publishing system",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "netlify dev",
     "dev:vite": "vite",
@@ -15,7 +17,8 @@
     "test:e2e": "node tests/e2e/run-e2e.mjs",
     "test:all": "npm run test && npm run test:db && npm run build && npm run test:e2e",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "migrate:media": "node scripts/migrate-public-media.mjs"
+    "migrate:media": "node scripts/migrate-public-media.mjs",
+    "demo": "node demo/build-demo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.99.3",
@@ -23,6 +26,7 @@
     "sortablejs": "1.15.6"
   },
   "devDependencies": {
-    "vite": "6.4.5"
+    "vite": "6.4.5",
+    "vite-plugin-singlefile": "^2.3.3"
   }
 }

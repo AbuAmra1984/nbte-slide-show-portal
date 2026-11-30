@@ -1,5 +1,6 @@
 // Staff authentication: sign-in, password recovery and invitation completion (Supabase Auth links).
 import { getSupabase } from '../lib/supabase.js';
+import { navigate } from '../lib/nav.js';
 import { $, $$, withBusy } from '../lib/ui.js';
 import { lagosParts } from '../../../shared/schedule.js';
 
@@ -106,7 +107,7 @@ async function main() {
     if (session) openPasswordForm(mode === 'reset' || linkType === 'recovery' ? 'reset' : 'setup');
     else show('expired');
   } else if (session) {
-    if (await verifyStaff(sb)) location.replace(next);
+    if (await verifyStaff(sb)) navigate(next);
   } else {
     if (params.get('reason') === 'expired') notice('Your session ended. Please sign in again.');
     if (params.get('reason') === 'signed-out') notice('You have been signed out.');
@@ -118,7 +119,11 @@ async function main() {
     $('#pw-sub').textContent = kind === 'reset'
       ? 'Enter a new password for your NBTE staff account.'
       : 'Welcome to the NBTE Slide Show Portal. Choose a password only you know.';
-    history.replaceState(null, '', `/login?mode=${kind}`); // drop tokens from the address bar
+    try {
+      history.replaceState(null, '', `/login?mode=${kind}`); // drop tokens from the address bar
+    } catch {
+      /* sandboxed preview frame */
+    }
     show('password');
   }
 
@@ -132,7 +137,7 @@ async function main() {
       notice('');
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return notice(friendlyAuthError(error), 'error');
-      if (await verifyStaff(sb)) location.replace(next);
+      if (await verifyStaff(sb)) navigate(next);
     });
   });
 
@@ -165,7 +170,7 @@ async function main() {
       const { error } = await sb.auth.updateUser({ password: pw });
       if (error) return notice(friendlyAuthError(error), 'error');
       notice('Password saved. Taking you to the dashboard…');
-      if (await verifyStaff(sb)) setTimeout(() => location.replace('/admin'), 700);
+      if (await verifyStaff(sb)) setTimeout(() => navigate('/admin'), 700);
     });
   });
   void recoveryEvent;

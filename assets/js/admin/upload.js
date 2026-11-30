@@ -77,6 +77,8 @@ export class UploadQueue {
       const next = this.items.find((i) => i.stage === 'queued');
       if (!next) return;
       this.active += 1;
+      // Claim the item synchronously so the loop cannot start the same file twice.
+      this.set(next, { stage: 'preparing', progress: 0 });
       this.run(next).finally(() => {
         this.active -= 1;
         this.pump();
@@ -93,7 +95,6 @@ export class UploadQueue {
     const cfg = await loadConfig();
     try {
       // 1. Preparing: read metadata and build a display copy for images.
-      this.set(item, { stage: 'preparing', progress: 0 });
       const meta = await readMeta(item, cfg);
       let derivative = null;
       if (item.kind === KINDS.IMAGE) derivative = await makeDerivative(item.file).catch(() => null);

@@ -262,6 +262,9 @@ await scenario('mixed batch upload: progress stages, Office conversion, failure 
   await shot(page, '11-admin-upload-partial-failure', { fullPage: true });
   await page.click('.file.is-failed [data-retry]');
   await page.waitForFunction(() => document.querySelectorAll('.stage-chip[data-stage="ready"]').length === 7, null, { timeout: 20000 });
+  const batchRows = backend.db.activity_files.filter((f) => f.activity_id === backend.db.activities.find((a) => a.title.startsWith('National skills week')).id);
+  assert.equal(batchRows.length, 7, 'exactly one row per file (no duplicate starts)');
+  assert.equal(batchRows.filter((f) => f.processing_status !== 'ready').length, 0, 'no row left stuck in uploading/processing');
   const uploads = backend.db.uploads;
   assert.ok(uploads.length >= 8, 'originals + image derivatives were PUT to signed URLs');
   assert.ok(uploads.every((u) => u.apikey === 'sb_publishable_test' && !u.authorization), 'only the publishable key is sent with uploads');

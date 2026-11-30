@@ -376,7 +376,11 @@ export async function renderEditor(ctx, activityId, view) {
     activity = data;
     dirty = false;
     if (wasNew) {
-      history.replaceState(null, '', `#/activities/${activity.id}`);
+      try {
+        history.replaceState(null, '', `#/activities/${activity.id}`);
+      } catch {
+        /* sandboxed preview frames disallow URL changes */
+      }
       ctx.setCrumbs('Content', 'Activities', activity.title);
       if (silent) toast('Draft saved — uploading your files now.');
     }
