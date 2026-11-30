@@ -41,6 +41,8 @@ const pages = {};
 for (const p of PAGES) {
   await build({
     root: ROOT, configFile: false, logLevel: 'warn', publicDir: false,
+    // Pages that never render PDFs skip the (large) pdf.js engine to keep the preview file small.
+    resolve: ['index', 'login'].includes(p) ? { alias: { 'pdfjs-dist/build/pdf.worker.min.mjs': join(ROOT, 'demo/empty-pdf-worker.js') } } : {},
     plugins: [demoInject(true), viteSingleFile({ removeViteModuleLoader: true })],
     build: { outDir: join(tmp, p), emptyOutDir: true, assetsInlineLimit: 100_000_000, chunkSizeWarningLimit: 100_000, rollupOptions: { input: join(ROOT, `${p}.html`) } },
   });

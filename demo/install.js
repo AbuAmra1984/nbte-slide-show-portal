@@ -11,7 +11,7 @@ import highlights from './assets/highlights.mp4';
 import * as pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs';
 
 // Sandboxed preview frames cannot start web workers, so pdf.js runs on the main thread in the demo.
-globalThis.pdfjsWorker = pdfjsWorker;
+if (pdfjsWorker.WorkerMessageHandler) globalThis.pdfjsWorker = pdfjsWorker;
 
 const SUPA = 'https://demo.supabase.co';
 const PAGE = document.body.className.includes('screen') ? 'screen' : document.body.className.includes('auth') ? 'login' : document.body.className.includes('admin') ? 'admin' : 'landing';
