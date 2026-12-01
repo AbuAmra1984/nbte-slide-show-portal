@@ -245,3 +245,8 @@ table.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
   .table th:nth-child(3), .table td:nth-child(3) { display: none; }
   .top-right .btn { display: none; }
 }
+
+/* Official NBTE logo */
+.side-brand img { width: 46px; height: 46px; border-radius: 0; box-shadow: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+.boot img { width: 96px; height: 96px; border-radius: 0; box-shadow: none; animation: pulse-logo 1.6s ease-in-out infinite; }
+@keyframes pulse-logo { 50% { transform: scale(1.05); } }

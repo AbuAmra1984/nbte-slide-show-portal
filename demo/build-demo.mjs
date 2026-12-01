@@ -8,7 +8,10 @@ import { resolve, join } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PAGES = ['index', 'screen', 'login', 'admin'];
-const logo = `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'public/img/nbte-mark.svg')).toString('base64')}`;
+const png = (f) => `data:image/png;base64,${readFileSync(join(ROOT, 'public/img', f)).toString('base64')}`;
+const logo = png('nbte-logo-256.png');
+const logoLarge = png('nbte-logo.png');
+const favicon = png('favicon-64.png');
 
 // Inject the demo backend before each page's own module script.
 const demoInject = (inline) => ({
@@ -16,11 +19,11 @@ const demoInject = (inline) => ({
   transformIndexHtml: { order: 'pre', handler(html) {
     let out = html.replace('<script type="module" src="/assets/js/pages/', '<script type="module" src="/demo/install.js"></script>\n  <script type="module" src="/assets/js/pages/');
     out = out.replace('<title>', '<title>[Demo] ');
-    if (inline) out = out.replaceAll('/img/nbte-mark.svg', logo).replaceAll('/favicon.svg', logo);
+    if (inline) out = out.replaceAll('/img/nbte-logo-256.png', logo).replaceAll('/img/nbte-logo.png', logoLarge).replaceAll('/img/favicon-64.png', favicon).replaceAll('/img/favicon-192.png', favicon);
     return out;
   } },
   transform(code, id) {
-    if (inline && /assets\/js\/.*\.js$/.test(id) && code.includes('/img/nbte-mark.svg')) return code.replaceAll('/img/nbte-mark.svg', logo);
+    if (inline && /assets\/js\/.*\.js$/.test(id) && code.includes('/img/nbte-logo')) return code.replaceAll('/img/nbte-logo.png', logoLarge).replaceAll('/img/nbte-logo-256.png', logo);
     return null;
   },
 });
@@ -56,7 +59,7 @@ for (const p of PAGES) {
 rmSync(tmp, { recursive: true, force: true });
 
 const shell = readFileSync(join(ROOT, 'demo/preview-shell.html'), 'utf8')
-  .replaceAll('__LOGO__', logo)
+  .replaceAll('__LOGO__', favicon)
   .replace('/*__PAGES__*/', `const PAGES = ${JSON.stringify(pages)};`);
 writeFileSync(join(ROOT, 'NBTE-Portal-Preview.html'), shell);
 console.log('Demo built: dist-demo/ and NBTE-Portal-Preview.html');

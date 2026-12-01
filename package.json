@@ -19,7 +19,9 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "migrate:media": "node scripts/migrate-public-media.mjs",
     "demo": "node demo/build-demo.mjs",
-    "demo:site": "node demo/build-demo.mjs --site-only"
+    "demo:site": "node demo/build-demo.mjs --site-only",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "start:demo": "STATIC_DIR=dist-demo node server/index.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.99.3",

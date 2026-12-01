@@ -50,6 +50,8 @@ assets/js/lib/     config, supabase client, api, ui helpers, icons
 assets/js/pages/   one entry module per route
 assets/js/admin/   dashboard, activities, editor, upload queue, users, slides, audit
 assets/js/screen/  pdf.js renderer
+server/            self-hosted Node server (NBTE server option)
+deploy/            systemd, Nginx, Gotenberg and update files for an NBTE server
 shared/            media policy, schedule & role rules (used by browser AND functions)
 netlify/functions/ config, admin-users, create-user (legacy alias), media-upload, media-delete,
                    media-preview, permanent-slide, screen-feed, convert-document-background
@@ -119,6 +121,9 @@ Follow `docs/MIGRATION_AND_ROLLBACK.md`. In short:
 4. Verify the screen.
 5. Run `supabase/manual/after_media_copy_lockdown.sql`.
 
+## 3.5 Hosting on an NBTE server instead of Netlify
+The portal includes a small Node.js server (`server/index.mjs`). It serves the site and runs the same functions on any Linux server, using Nginx, systemd and an optional Gotenberg converter. See **`docs/NBTE_SERVER_SETUP.md`** for every step.
+
 ## 4. Local development
 
 ```bash
@@ -147,6 +152,7 @@ npm run check:secrets
 See `docs/TEST_REPORT.md` for the latest results and the acceptance checklist mapping.
 
 ## 7. Documentation
+* `docs/NBTE_SERVER_SETUP.md`: run the portal on an NBTE server (Ubuntu, Nginx, HTTPS, Supabase Cloud or self-hosted)
 * `docs/ADMIN_GUIDE.md`: for NBTE staff (setup, users, slides, uploads, publishing, scheduling, troubleshooting)
 * `docs/MIGRATION_AND_ROLLBACK.md`: safe upgrade from the starter, and how to roll back without losing data
 * `docs/DOCUMENT_CONVERSION.md`: Word/PowerPoint conversion options, costs and operations

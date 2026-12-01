@@ -45,6 +45,6 @@ When the real starter package is available, compare its `supabase/schema.sql` co
 ## Decisions needing NBTE approval
 - Document converter (Gotenberg self-hosted vs CloudConvert) and its operating cost.
 - Final upload size and video duration limits (defaults: 50 MB, 180 s).
-- Official NBTE logo. `public/img/nbte-mark.svg` is a placeholder monogram.
+- ~~Official NBTE logo~~ (done: `public/img/nbte-logo.png`, supplied by NBTE).
 - Photographs of the NBTE building and the Executive Secretary for the permanent slides, with usage approval.
 - Production domain, Super Administrator email and SMTP sender.

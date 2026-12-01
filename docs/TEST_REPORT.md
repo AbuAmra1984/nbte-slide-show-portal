@@ -37,4 +37,4 @@ The tests use a local PostgreSQL that stands in for Supabase, an in-memory Supab
 - **Video duration** is measured in the browser before upload. If the browser cannot read the codec, the server cannot re-measure it, though the size limit still applies.
 - **Office conversion** requires an approved provider (`docs/DOCUMENT_CONVERSION.md`). Without one, Office uploads fail clearly and staff upload a PDF instead.
 - **Screen refresh**: newly published items appear within about 5 minutes (configurable through `SIGNED_URL_TTL_SECONDS`).
-- **Logo**: `public/img/nbte-mark.svg` is a placeholder monogram. Replace it with the official NBTE logo, keeping the same filename.
+- **Logo**: the official NBTE logo is in `public/img/nbte-logo.png` (plus `nbte-logo-256.png` and favicons). To update it, replace those files, keeping the same names.

@@ -48,3 +48,8 @@ blockquote footer { color: var(--gold-300); font-size: .82rem; letter-spacing: .
 .auth-help { text-align: center; color: var(--ink-400); font-size: .85rem; margin-top: 28px; }
 .auth-help a { color: var(--ink-500); }
 @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-art { display: none; } .auth-mobile-brand { display: inline-flex; } }
+
+/* Official NBTE logo */
+.art-brand img { width: 58px; height: 58px; border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+.auth-mobile-brand img { width: 52px; height: 52px; border-radius: 0; }
+.art-emblem { position: absolute; right: -60px; top: 50%; width: 360px; transform: translateY(-50%); opacity: .14; pointer-events: none; }

@@ -215,7 +215,7 @@ function heroArt(slide) {
       <div class="grid-lines"></div>
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
       <div class="hero-content">
-        <img src="/img/nbte-mark.svg" alt="">
+        <img class="hero-logo" src="/img/nbte-logo.png" alt="NBTE logo">
         <span class="hero-eyebrow">National Board for Technical Education</span>
         <h2 class="hero-title">${title}</h2>
         <div class="hero-rule"></div>

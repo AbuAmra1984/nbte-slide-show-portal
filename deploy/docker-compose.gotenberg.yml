@@ -1,0 +1,13 @@
+# Optional: Word/PowerPoint → PDF converter on the same server (only reachable from the server itself).
+# Start:  sudo docker compose -f deploy/docker-compose.gotenberg.yml up -d
+# Then in .env:  CONVERTER_PROVIDER=gotenberg   GOTENBERG_URL=http://127.0.0.1:3001
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000"
+    command:
+      - "gotenberg"
+      - "--api-timeout=300s"
+      - "--libreoffice-auto-start=true"
