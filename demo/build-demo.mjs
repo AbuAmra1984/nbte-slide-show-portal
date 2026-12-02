@@ -36,6 +36,11 @@ await build({
   build: { outDir: 'dist-demo', emptyOutDir: true, rollupOptions: { input: Object.fromEntries(PAGES.map((p) => [p, join(ROOT, `${p}.html`)])) } },
 });
 writeFileSync(join(ROOT, 'dist-demo/_redirects'), '/login  /login.html  200\n/admin  /admin.html  200\n/screen /screen.html 200\n');
+// Folder copies so /admin, /login and /screen work on ANY static host, even without rewrite rules.
+for (const p of ['admin', 'login', 'screen']) {
+  mkdirSync(join(ROOT, 'dist-demo', p), { recursive: true });
+  writeFileSync(join(ROOT, 'dist-demo', p, 'index.html'), readFileSync(join(ROOT, 'dist-demo', `${p}.html`)));
+}
 
 if (process.argv.includes('--site-only')) {
   console.log('Demo site built: dist-demo/');
