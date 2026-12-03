@@ -7,7 +7,9 @@ import { statusBadge, ACTIVITY_COLUMNS, emptyState, skeletonRows, coverFile, pre
 
 export async function renderDashboard(ctx, _m, view) {
   ctx.setCrumbs('Dashboard');
-  const first = (ctx.profile.full_name || '').split(' ')[0] || 'there';
+  const words = (ctx.profile.full_name || '').trim().split(/\s+/).filter(Boolean);
+  // Short names are shown in full (e.g. "Demo Administrator"); longer names use the first name.
+  const first = words.length === 0 ? 'there' : words.length <= 2 ? words.join(' ') : words[0];
   const hour = Number(new Intl.DateTimeFormat('en', { timeZone: 'Africa/Lagos', hour: 'numeric', hour12: false }).format(new Date()));
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 

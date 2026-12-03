@@ -25,14 +25,14 @@ const host = (() => {
   } catch { /* cross-origin */ }
   return window;
 })();
-const KEY = 'nbte-demo-v1';
+const KEY = 'nbte-demo-v2'; // bumped so browsers drop older sample data
 const safeGet = () => { try { return JSON.parse(host.localStorage.getItem(KEY)); } catch { return null; } };
 const safeSet = (v) => { try { host.localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* memory only */ } };
 
 const USERS = {
-  super: { id: '11111111-1111-4111-8111-111111111111', email: 'superadmin@nbte.demo', full_name: 'Hauwa Sani', role: 'super_admin' },
-  media: { id: '22222222-2222-4222-8222-222222222222', email: 'media@nbte.demo', full_name: 'Tunde Adeyemi', role: 'media_team' },
-  ict: { id: '33333333-3333-4333-8333-333333333333', email: 'ict@nbte.demo', full_name: 'Ngozi Okafor', role: 'ict_staff' },
+  super: { id: '11111111-1111-4111-8111-111111111111', email: 'superadmin@nbte.demo', full_name: 'Demo Administrator', role: 'super_admin' },
+  media: { id: '22222222-2222-4222-8222-222222222222', email: 'media@nbte.demo', full_name: 'Demo Media Officer', role: 'media_team' },
+  ict: { id: '33333333-3333-4333-8333-333333333333', email: 'ict@nbte.demo', full_name: 'Demo ICT Officer', role: 'ict_staff' },
 };
 const DEMO_MEDIA = { 'demo/delegation': delegation, 'demo/ceremony': ceremony, 'demo/workshop': workshop, 'demo/campus': campus, 'demo/report': reportPdf, 'demo/highlights': highlights };
 
@@ -387,7 +387,7 @@ function banner() {
   el.innerHTML = PAGE === 'login'
     ? `<b>Demo preview</b> · sign in with <code>superadmin@nbte.demo</code>, <code>media@nbte.demo</code> or <code>ict@nbte.demo</code> and any password.`
     : PAGE === 'admin'
-      ? `<b>Demo</b> · view as <button data-as="super" ${signedIn?.role === 'super_admin' ? 'class="on"' : ''}>Super Admin</button><button data-as="media" ${signedIn?.role === 'media_team' ? 'class="on"' : ''}>Media Team</button><button data-as="ict" ${signedIn?.role === 'ict_staff' ? 'class="on"' : ''}>ICT Staff</button><button data-reset title="Restore the sample data">↺ Reset</button><a href="/screen" target="_blank" rel="noopener">Open screen ↗</a>`
+      ? `<b>Demo</b> · sample accounts, not real people · view as <button data-as="super" ${signedIn?.role === 'super_admin' ? 'class="on"' : ''}>Super Admin</button><button data-as="media" ${signedIn?.role === 'media_team' ? 'class="on"' : ''}>Media Team</button><button data-as="ict" ${signedIn?.role === 'ict_staff' ? 'class="on"' : ''}>ICT Staff</button><button data-reset title="Restore the sample data">↺ Reset</button><a href="/screen" target="_blank" rel="noopener">Open screen ↗</a>`
       : `<b>Demo preview</b> · open: <a href="/screen">Smart screen</a><a href="/admin">Admin portal</a><a href="/login">Staff sign-in</a>`;
   Object.assign(el.style, { position: 'fixed', right: '16px', bottom: '16px', zIndex: 9999, background: 'rgba(3,35,22,.92)', color: '#fff', padding: '8px 14px', borderRadius: '999px', font: '500 12.5px/1.4 "Plus Jakarta Sans", system-ui, sans-serif', boxShadow: '0 10px 30px rgba(0,0,0,.25)', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 'calc(100vw - 24px)' });
   const style = document.createElement('style');
